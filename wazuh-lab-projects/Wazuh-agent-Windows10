@@ -1,0 +1,48 @@
+I navigated to the Wazuh website and downloaded the Wazuh agent package. 
+https://documentation.wazuh.com/current/installation-guide/wazuh-agent/wazuh-agent-package-windows.html
+I downloaded the Windows installer which was .msi file.
+
+Agent Machine: Windows 10
+IP: 192.168.x.x
+VM type: virsh qemu
+
+GUI method
+
+
+I copied the authetication key form the Wazuh dashboard on Ubuntu Wazuh manager. 
+I added the Wazuh agent by adding the manager IP and the authenticator key in 
+the interface in Windows 10 agent GUI and saved it.
+I started the agent by running this command in the powershell in administrative mode.
+
+                                                  "NET START WAZUH"
+The Windows 10 agent appeared on the dashboard active.
+
+
+
+CLI method
+
+I copied the authentication key from the Ubuntu host Wazuh dashboard and pasted it in the powershell
+with the command. I opened the folder ossec folder and ran the manager_agents.exe file with the
+authentication key.
+
+                       "C:\Program Files (x86)\ossec-agent\manage_agents.exe" -i <authentication_key>
+
+I started the agent by running this command in the powershell in administrative mode.
+
+                                                  "NET START WAZUH"
+
+The Windows 10 agent appeared on the dashboard active.
+
+
+
+Self enrollment method
+
+I used the following command to add the agent in one go
+
+                          agent-auth.exe -m <manager_ip> -A "agent name" -k "authentication key"
+
+I started the agent by running this command in the powershell in administrative mode.
+
+                                                  "NET START WAZUH"
+
+The Windows 10 agent appeared on the dashboard active.

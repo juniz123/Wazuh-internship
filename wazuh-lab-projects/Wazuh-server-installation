@@ -1,0 +1,53 @@
+I navigated to the Wazuh website and downloaded the Wazuh packages using
+curl command.
+
+Host Machine: Ubuntu
+IP: 192.168.x.x
+
+curl -sO https://packages.wazuh.com/4.9/wazuh-install.sh
+sudo bash wazuh-install.sh --all-in-one
+
+I installed all Wazuh services using the bash command and then started the server.
+
+sudo systemctl start wazuh-manager
+sudo systemctl start wazuh-indexer
+sudo systemctl start wazuh-dashboard
+
+I started the Wazuh dashboard and opened the Wazuh dashboard on localhost
+port 443 and login with username and password given to me while installing
+Wauzh server. The Wazuh dashboard opened on local host ip <127.0.1.1>
+
+Username: admin
+Password : 1L1j3Mt0z00LsNbxAsopfDAZnR9L*7qa
+
+I navigated to the /etc/netplan/01-netcfg.yaml to configure the manager and agent to be on the same subnet.
+
+sudo nano /etc/netplan/01-netcfg.yaml
+
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    wlp2s0:
+      dhcp4: no
+      addresses:
+        - 192.168.100.133/24      # static IP for Wazuh server
+        - 127.0.0.2/8             # local IP for Wazuh Dashboard
+      routes:
+        - to: default
+          via: 192.168.100.1
+      nameservers:
+        addresses: [8.8.8.8, 1.1.1.1]
+
+To apply the changes I used this command
+
+sudo netplan apply
+
+
+The dashboard now displays the agent added and their status.
+
+
+
+
+
+

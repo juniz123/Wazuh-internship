@@ -1,0 +1,20 @@
+I first updated the system and installed the Wauzh agent enabled and checked it’s status.
+                       sudo apt-get install gnupg apt-transport-https 
+
+gnupg
+Needed for handling GPG keys.
+Wazuh’s installation uses GPG keys to verify packages.
+This is required before adding the Wazuh GPG key.
+
+apt-transport-https
+Allows APT (your package manager) to download packages over HTTPS instead of HTTP.
+Wazuh repository uses an HTTPS link
+
+                                                 
+I downloaded the Wazuh agent packages with the following commands  
+
+       echo "deb https://packages.wazuh.com/4.x/apt/ stable main" | tee -a /etc/apt/sources.list.d/wazuh.list
+              curl -s https://packages.wazuh.com/key/GPG-KEY-WAZUH | apt-key add -
+
+I then started the Wazuh agent and checked it's status to make sure it's running
+

@@ -1,0 +1,21 @@
+I added the kali linux agent in the Wauzh dashboard by downloading Wazuh agent package and
+installed it using the following commands.
+
+Agent Machine: Kali Linux
+IP: 192.168.x.x
+VM type: Vritual box VM
+
+
+     wget https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_4.14.1-1_amd64.deb
+
+I then installed and configured the Wazuh agent with the manager with following command.
+     
+    sudo WAZUH_MANAGER=<manager_ip> WAZUH_AGENT-NAME=<agent_name> dpkg -i ./wazuh-agent_4.14.1-1_amd64.deb
+
+I then started the agent and check it's status to make sure it was active and appearing on the Wazuh dashboard.
+          
+                                   sudo systemctl start wazuh-agent
+                                   sudo systemctl status wazuh-agent
+
+The agent appeard as active on Wazuh dashboard and detecting logs in the FIM tab.
+                 

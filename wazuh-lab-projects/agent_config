@@ -1,0 +1,22 @@
+The Wazuh dashboard is displaying active Windows 10 agent but there is no
+real time event detection in Wazuh FIM(File integration module) to detect
+any file/folder creation, deletion or modification in certain directories 
+or new files being downloaded or saved in those directories. The Wazuh 
+dashboard detects everything and displays it in the threat detection tab.
+
+I navigated to the Windows 10 ossec file and configured the changes to 
+detect live events in some directories and any other actvity.
+
+C:/Program Files (x86)/ossec-agent/ossec.conf
+
+I opened the file in notepad ++ and made followin changes to configure live
+detection in FIM in Wazuh dashboard and saved the file.
+
+<ossec.conf>
+<local_file>
+<directory check_all="yes" realtime="yes">"C:/Users/Juniz"</directory>
+</local_file>
+</ossec.conf>
+
+I saved it and the and anytime I created a file in this directory the
+Wazuh dashboard generated an alert with timestamps and rule ids.
